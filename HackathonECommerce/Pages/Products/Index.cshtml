@@ -1,0 +1,39 @@
+﻿@page
+@model HackathonECommerce.Pages.Products.IndexModel
+
+@{
+    ViewData["Title"] = "Ürünler";
+}
+
+<h1>Ürünler</h1>
+
+<p>
+    <a asp-page="Create">Yeni Oluştur</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>İsim</th>
+            <th>Açıklama</th>
+            <th>Fiyat</th>
+            <th>Resim</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Product)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                <td>@Html.DisplayFor(modelItem => item.Description)</td>
+                <td>@Html.DisplayFor(modelItem => item.Price)</td>
+                <td><img src="@item.ImageUrl" style="width:100px;" /></td>
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.Id">Düzenle</a> |
+                    <a asp-page="./Details" asp-route-id="@item.Id">Detaylar</a> |
+                    <a asp-page="./Delete" asp-route-id="@item.Id">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
